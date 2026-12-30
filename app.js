@@ -69,21 +69,6 @@
       `${String(today.getHours()).padStart(2, "0")}:${String(today.getMinutes()).padStart(2, "0")}`;
 
     // Buang ruangan Nama guru lama jika masih ada
-    const teacherInput = $("teacherName");
-
-    if (teacherInput) {
-      const teacherLabel =
-        document.querySelector('label[for="teacherName"]') ||
-        (teacherInput.parentElement?.tagName === "LABEL"
-          ? teacherInput.parentElement
-          : teacherInput.previousElementSibling?.tagName === "LABEL"
-            ? teacherInput.previousElementSibling
-            : null);
-
-      if (teacherLabel) teacherLabel.remove();
-
-      teacherInput.remove();
-    }
 
     CLASSES.forEach(c =>
       $("className").add(new Option(c, c))
@@ -206,7 +191,9 @@
         }
 
         // SATU NAMA UNTUK KEDUA-DUA MEDAN DATABASE
-       const payload = {
+      const namaGuru = $("preparedBy").value.trim();
+
+const payload = {
   id,
   report_date: $("reportDate").value,
   report_time: $("reportTime").value,
@@ -217,7 +204,6 @@
   prepared_by: namaGuru,
   teacher_name: namaGuru
 };
-
         const { error } = await db
           .from("character_reports")
           .insert(payload);
