@@ -206,16 +206,17 @@
         }
 
         // SATU NAMA UNTUK KEDUA-DUA MEDAN DATABASE
-        const payload = {
-          id,
-          report_date: $("reportDate").value,
-          report_time: $("reportTime").value,
-          class_name: $("className").value,
-          core_elements: selected,
-          activity_notes: $("activity").value.trim(),
-          image_paths: paths,
-         prepared_by: namaGuru
-        };
+       const payload = {
+  id,
+  report_date: $("reportDate").value,
+  report_time: $("reportTime").value,
+  class_name: $("className").value,
+  core_elements: selected,
+  activity_notes: $("activity").value.trim(),
+  image_paths: paths,
+  prepared_by: namaGuru,
+  teacher_name: namaGuru
+};
 
         const { error } = await db
           .from("character_reports")
