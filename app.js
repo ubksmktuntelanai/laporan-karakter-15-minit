@@ -493,10 +493,17 @@ $("printBtn").addEventListener("click", () => {
 ${esc(r.prepared_by)}
 </small>
             </div>
-            <button class="secondary view-btn"
-              data-id="${esc(r.id)}">
-              Lihat laporan
-            </button>
+           <div style="display:flex; gap:8px; flex-wrap:wrap;">
+  <button class="secondary view-btn"
+    data-id="${esc(r.id)}">
+    Lihat laporan
+  </button>
+
+  <button class="secondary delete-btn"
+    data-id="${esc(r.id)}">
+    Padam laporan
+  </button>
+</div>
           </article>
         `).join("")
       : "<p class='muted'>Belum ada laporan diterima pada tarikh ini.</p>";
@@ -506,6 +513,47 @@ ${esc(r.prepared_by)}
         openReport(reports.find(r => r.id === b.dataset.id));
       });
     });
+    document.querySelectorAll(".delete-btn").forEach(b => {
+  b.addEventListener("click", async () => {
+    const id = b.dataset.id;
+
+    if (!confirm("Adakah Cikgu pasti mahu memadam laporan ini berserta gambarnya?")) {
+      return;
+    }
+
+    const report = reports.find(r => r.id === id);
+    if (!report) return;
+
+    b.disabled = true;
+    b.textContent = "Memadam...";
+
+    try {
+      const paths = report.image_paths || [];
+
+      if (paths.length) {
+        const { error: photoError } = await db.storage
+          .from("character-photos")
+          .remove(paths);
+
+        if (photoError) throw photoError;
+      }
+
+      const { error } = await db
+        .from("character_reports")
+        .delete()
+        .eq("id", id);
+
+      if (error) throw error;
+
+      alert("Laporan berjaya dipadam.");
+      await loadReports();
+
+    } catch (err) {
+      alert("Gagal memadam: " + err.message);
+      await loadReports();
+    }
+  });
+});
   }
 
   // PAPARAN TERPERINCI LAPORAN
