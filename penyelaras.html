@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#153b5b">
+<title>Dashboard Penyelaras | Pembentukan Karakter</title><link rel="stylesheet" href="style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header class="top"><div class="brand">SMK TUN TELANAI</div><h1>DASHBOARD PENYELARAS</h1><p>PROGRAM PEMBENTUKAN KARAKTER (15 MINIT)</p></header>
+<nav class="tabs"><a href="index.html">Isi laporan</a><a class="active" href="penyelaras.html">Penyelaras</a></nav>
+<main class="container wide">
+  <section class="panel" id="loginPanel">
+    <div class="section-title">Akses penyelaras</div>
+    <p class="muted">Halaman khas penyelaras. Masukkan akaun penyelaras yang telah didaftarkan dalam Supabase.</p>
+    <form id="loginForm"><label for="email">E-mel</label><input id="email" type="email" required autocomplete="username">
+    <label for="password">Kata laluan</label><input id="password" type="password" required autocomplete="current-password">
+    <button class="primary" type="submit">Log masuk</button><div id="loginMessage" class="message" role="status"></div></form>
+  </section>
+  <section id="dashboard" hidden>
+    <div class="toolbar"><div><h2>Pemantauan penghantaran</h2><p class="muted">Pilih tarikh untuk melihat kelas yang sudah atau belum menghantar laporan.</p></div><button id="logoutBtn" class="secondary">Log keluar</button></div>
+    <section class="panel compact"><label for="filterDate">Tarikh laporan</label><input id="filterDate" type="date"><div class="stats"><div class="stat good"><b id="sentCount">0</b><span>Sudah menghantar</span></div><div class="stat warn"><b id="missingCount">7</b><span>Belum menghantar</span></div><div class="stat"><b id="totalCount">7</b><span>Jumlah kelas</span></div></div></section>
+    <section class="panel"><div class="section-title">Status mengikut kelas</div><div id="classStatus" class="status-list"></div></section>
+    <section class="panel"><div class="section-title">Laporan diterima</div><div id="reportsList" class="reports-list"><p class="muted">Pilih tarikh untuk memuatkan laporan.</p></div></section>
+  </section>
+</main>
+<footer>Unit Bimbingan dan Kaunseling · SMK Tun Telanai</footer>
+<div id="reportModal" class="modal" hidden><div class="modal-card"><div class="modal-head"><h2>Butiran laporan</h2><button id="closeModal" class="secondary">Tutup</button></div><div id="reportDetail"></div><button id="printBtn" class="primary no-print">Cetak / Simpan PDF</button></div></div>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>

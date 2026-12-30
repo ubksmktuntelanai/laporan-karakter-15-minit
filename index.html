@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#153b5b">
+  <title>Laporan Harian | Pembentukan Karakter</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header class="top"><div class="brand">SMK TUN TELANAI</div><h1>PELAKSANAAN PROGRAM PEMBENTUKAN KARAKTER (15 MINIT)</h1><p>SEKOLAH MENENGAH</p></header>
+<nav class="tabs"><a class="active" href="index.html">Isi laporan</a><a href="penyelaras.html">Penyelaras</a></nav>
+<main class="container">
+  <section class="panel">
+    <div class="section-title">Borang laporan harian</div>
+    <p class="muted">Sila lengkapkan laporan aktiviti yang telah dilaksanakan.</p>
+    <form id="reportForm">
+      <label for="reportDate">Tarikh</label><input id="reportDate" type="date" required>
+      <label for="reportTime">Masa</label><input id="reportTime" type="time" required>
+      <label for="className">Tahun / Kelas</label>
+      <select id="className" required><option value="">Pilih kelas</option></select>
+      <fieldset><legend>Elemen Teras Karakter</legend><div id="elements" class="checks"></div></fieldset>
+      <label for="activity">Catatan Aktiviti</label><textarea id="activity" rows="5" placeholder="Taip aktiviti yang dijalankan..." required></textarea>
+      <label for="photos">Gambar (maksimum 4 keping)</label><input id="photos" type="file" accept="image/png,image/jpeg" multiple>
+      <small class="muted">Format JPG/PNG sahaja. Maksimum 4 gambar, setiap gambar sehingga 5 MB.</small>
+      <div id="photoPreview" class="preview"></div>
+      <label for="preparedBy">Disediakan oleh</label><input id="preparedBy" type="text" autocomplete="name" required>
+      <label for="teacherName">Nama guru</label><input id="teacherName" type="text" autocomplete="name" required>
+      <button class="primary" id="submitBtn" type="submit">Hantar laporan</button>
+      <div id="formMessage" class="message" role="status"></div>
+    </form>
+  </section>
+</main>
+<footer>Unit Bimbingan dan Kaunseling · SMK Tun Telanai</footer>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
