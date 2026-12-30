@@ -576,8 +576,9 @@ async function openReport(r) {
   $("reportDetail").innerHTML = `
     <div class="print-sheet">
 
-      <h2>PELAKSANAAN PROGRAM PEMBENTUKAN KARAKTER (15 MINIT)</h2>
-      <h3>SMK TUN TELANAI</h3>
+     <h3>UNIT BIMBINGAN DAN KAUNSELING</h3>
+<h3>SMK TUN TELANAI</h3>
+<h2>PELAKSANAAN PROGRAM PEMBENTUKAN KARAKTER (15 MINIT)</h2>
 
       <table class="report-table">
         <tr>
