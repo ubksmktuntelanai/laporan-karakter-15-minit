@@ -51,13 +51,19 @@
       "'": "&#39;"
     }[c]));
 
-  const dateLabel = d =>
-    d
-      ? new Date(d + "T00:00:00").toLocaleDateString(
-          "ms-MY",
-          { day: "2-digit", month: "long", year: "numeric" }
-        )
-      : "-";
+const dateLabel = d => {
+  if (!d) return "-";
+
+  const tarikh = new Date(d + "T00:00:00");
+
+  return tarikh.toLocaleDateString("ms-MY", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric"
+  }) + " (" + tarikh.toLocaleDateString("ms-MY", {
+    weekday: "long"
+  }) + ")";
+};
 
   // BORANG GURU
   function initTeacher() {
