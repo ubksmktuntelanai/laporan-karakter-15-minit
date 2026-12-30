@@ -424,9 +424,6 @@ ${esc(r.prepared_by)}
           </div>
         ` : ""}
 
-        <p class="signature">
-          Disediakan oleh: ____________________________
-        </p>
 
       </div>
     `;
