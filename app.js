@@ -276,7 +276,104 @@ const payload = {
       $("reportModal").hidden = true;
     });
 
-    $("printBtn").addEventListener("click", () => window.print());
+  
+$("printBtn").addEventListener("click", () => {
+  const printWindow = window.open("", "_blank");
+
+  if (!printWindow) {
+    alert("Sila benarkan pop-up untuk mencetak laporan.");
+    return;
+  }
+
+  const reportContent = $("reportDetail").innerHTML;
+
+  printWindow.document.write(`
+    <!DOCTYPE html>
+    <html lang="ms">
+    <head>
+      <meta charset="UTF-8">
+      <title>Laporan Program Pembentukan Karakter</title>
+      <style>
+        body {
+          font-family: Arial, sans-serif;
+          color: #17324a;
+          margin: 15mm;
+          font-size: 12pt;
+        }
+
+        .print-sheet {
+          width: 100%;
+        }
+
+        h2, h3 {
+          text-align: center;
+        }
+
+        h2 { font-size: 17pt; }
+        h3 { font-size: 13pt; }
+
+        hr {
+          margin: 20px 0;
+        }
+
+        .detail-grid {
+          display: grid;
+          grid-template-columns: 175px 1fr;
+          gap: 12px 14px;
+          margin-top: 20px;
+        }
+
+        .notes {
+          line-height: 1.6;
+        }
+
+        .detail-photos {
+          display: flex;
+          gap: 10px;
+          flex-wrap: wrap;
+          margin: 12px 0;
+        }
+
+        .detail-photos img {
+          max-width: 48%;
+          max-height: 220px;
+          object-fit: contain;
+        }
+
+        .signature {
+          margin-top: 40px;
+        }
+
+        @media print {
+          body { margin: 15mm; }
+        }
+      </style>
+    </head>
+    <body>
+      ${reportContent}
+    </body>
+    </html>
+  `);
+
+  printWindow.document.close();
+
+  printWindow.onload = () => {
+    const images = [...printWindow.document.images];
+
+    Promise.all(images.map(img =>
+      img.complete
+        ? Promise.resolve()
+        : new Promise(resolve => {
+            img.onload = resolve;
+            img.onerror = resolve;
+          })
+    )).then(() => {
+      printWindow.focus();
+      printWindow.print();
+    });
+  };
+});
+
 
     db?.auth.getSession().then(({ data }) => {
       if (data.session) showDashboard();
