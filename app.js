@@ -214,8 +214,7 @@
           core_elements: selected,
           activity_notes: $("activity").value.trim(),
           image_paths: paths,
-          prepared_by: namaGuru,
-          teacher_name: namaGuru
+         prepared_by: namaGuru
         };
 
         const { error } = await db
@@ -353,8 +352,8 @@
               <b>${esc(r.class_name)}</b>
               <small>
                 ${esc(r.report_time)} ·
-                ${esc(r.prepared_by || r.teacher_name)}
-              </small>
+${esc(r.prepared_by)}
+</small>
             </div>
             <button class="secondary view-btn"
               data-id="${esc(r.id)}">
@@ -412,7 +411,7 @@
           <span class="notes">${esc(r.activity_notes).replace(/\n/g, "<br>")}</span>
 
           <b>Disediakan oleh</b>
-          <span>${esc(r.prepared_by || r.teacher_name)}</span>
+          <span>${esc(r.prepared_by)}</span>
 
         </div>
 
