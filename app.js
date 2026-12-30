@@ -277,6 +277,7 @@ const payload = {
     });
 
   
+
 $("printBtn").addEventListener("click", () => {
   const printWindow = window.open("", "_blank");
 
@@ -293,62 +294,109 @@ $("printBtn").addEventListener("click", () => {
     <head>
       <meta charset="UTF-8">
       <title>Laporan Program Pembentukan Karakter</title>
+
       <style>
+        @page {
+          size: A4 portrait;
+          margin: 10mm;
+        }
+
+        * {
+          box-sizing: border-box;
+        }
+
         body {
           font-family: Arial, sans-serif;
           color: #17324a;
-          margin: 15mm;
-          font-size: 12pt;
+          margin: 0;
+          font-size: 10pt;
         }
 
         .print-sheet {
           width: 100%;
         }
 
-        h2, h3 {
+        h2 {
           text-align: center;
+          font-size: 15pt;
+          margin: 0 0 8px;
         }
 
-        h2 { font-size: 17pt; }
-        h3 { font-size: 13pt; }
-
-        hr {
-          margin: 20px 0;
+        h3 {
+          text-align: center;
+          font-size: 11pt;
+          margin: 0 0 15px;
         }
 
-        .detail-grid {
-          display: grid;
-          grid-template-columns: 175px 1fr;
-          gap: 12px 14px;
-          margin-top: 20px;
+        .report-table {
+          width: 100%;
+          border-collapse: collapse;
+          table-layout: fixed;
         }
 
-        .notes {
-          line-height: 1.6;
+        .report-table th,
+        .report-table td {
+          border: 1px solid #526779;
+          padding: 7px 9px;
+          vertical-align: top;
+          overflow-wrap: anywhere;
+        }
+
+        .report-table th {
+          width: 27%;
+          text-align: left;
+          background: #edf2f6;
+        }
+
+        .notes-cell {
+          height: 48mm;
+        }
+
+        .notes-content {
+          min-height: 45mm;
+          line-height: 1.5;
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
         }
 
         .detail-photos {
-          display: flex;
-          gap: 10px;
-          flex-wrap: wrap;
-          margin: 12px 0;
+          display: grid;
+          grid-template-columns: repeat(2, 35mm);
+          grid-template-rows: repeat(2, 25mm);
+          gap: 4mm;
+          justify-content: start;
+          align-content: start;
         }
 
         .detail-photos img {
-          max-width: 48%;
-          max-height: 220px;
+          width: 35mm;
+          height: 25mm;
           object-fit: contain;
+          border: 1px solid #ccc;
         }
 
-        .signature {
-          margin-top: 40px;
+        .report-footer {
+          text-align: center;
+          font-size: 9pt;
+          font-weight: bold;
+          margin-top: 12px;
+          line-height: 1.5;
         }
 
         @media print {
-          body { margin: 15mm; }
+          body {
+            margin: 0;
+          }
+
+          .report-table,
+          .report-table tr {
+            break-inside: avoid;
+            page-break-inside: avoid;
+          }
         }
       </style>
     </head>
+
     <body>
       ${reportContent}
     </body>
@@ -357,22 +405,23 @@ $("printBtn").addEventListener("click", () => {
 
   printWindow.document.close();
 
-  printWindow.onload = () => {
+  printWindow.onload = async () => {
     const images = [...printWindow.document.images];
 
-    Promise.all(images.map(img =>
-      img.complete
-        ? Promise.resolve()
-        : new Promise(resolve => {
-            img.onload = resolve;
-            img.onerror = resolve;
-          })
-    )).then(() => {
-      printWindow.focus();
-      printWindow.print();
-    });
+    await Promise.all(images.map(img => {
+      if (img.complete) return Promise.resolve();
+
+      return new Promise(resolve => {
+        img.onload = resolve;
+        img.onerror = resolve;
+      });
+    }));
+
+    printWindow.focus();
+    printWindow.print();
   };
 });
+
 
 
     db?.auth.getSession().then(({ data }) => {
@@ -453,67 +502,84 @@ ${esc(r.prepared_by)}
   }
 
   // PAPARAN TERPERINCI LAPORAN
-  async function openReport(r) {
-    if (!r) return;
 
-    const urls = [];
+async function openReport(r) {
+  if (!r) return;
 
-    for (const path of (r.image_paths || [])) {
-      const { data, error } = await db.storage
-        .from("character-photos")
-        .createSignedUrl(path, 3600);
+  const urls = [];
 
-      if (!error) urls.push(data.signedUrl);
+  for (const path of (r.image_paths || [])) {
+    const { data, error } = await db.storage
+      .from("character-photos")
+      .createSignedUrl(path, 3600);
+
+    if (!error && data?.signedUrl) {
+      urls.push(data.signedUrl);
     }
-
-    $("reportDetail").innerHTML = `
-      <div class="print-sheet">
-
-        <h2>PELAKSANAAN PROGRAM PEMBENTUKAN KARAKTER (15 MINIT)</h2>
-
-        <h3>SEKOLAH MENENGAH</h3>
-
-        <hr>
-
-        <div class="detail-grid">
-
-          <b>Tarikh</b>
-          <span>${dateLabel(r.report_date)}</span>
-
-          <b>Masa</b>
-          <span>${esc(r.report_time)}</span>
-
-          <b>Tingkatan / Kelas</b>
-          <span>${esc(r.class_name)}</span>
-
-          <b>Elemen Teras Karakter</b>
-          <span>${(r.core_elements || []).map(esc).join(", ")}</span>
-
-          <b>Catatan Aktiviti</b>
-          <span class="notes">${esc(r.activity_notes).replace(/\n/g, "<br>")}</span>
-
-          <b>Disediakan oleh</b>
-          <span>${esc(r.prepared_by)}</span>
-
-        </div>
-
-        ${urls.length ? `
-          <h3>Gambar aktiviti</h3>
-          <div class="detail-photos">
-            ${urls.map((u, i) => `
-              <img src="${u}" alt="Gambar aktiviti ${i + 1}">
-            `).join("")}
-          </div>
-        ` : ""}
-
-
-      </div>
-    `;
-
-    $("reportModal").hidden = false;
   }
 
-  initTeacher();
-  initCoordinator();
+  $("reportDetail").innerHTML = `
+    <div class="print-sheet">
 
-})();
+      <h2>PELAKSANAAN PROGRAM PEMBENTUKAN KARAKTER (15 MINIT)</h2>
+      <h3>SMK TUN TELANAI</h3>
+
+      <table class="report-table">
+        <tr>
+          <th>Tarikh</th>
+          <td>${dateLabel(r.report_date)}</td>
+        </tr>
+
+        <tr>
+          <th>Masa</th>
+          <td>${esc(r.report_time || "")}</td>
+        </tr>
+
+        <tr>
+          <th>Tingkatan / Kelas</th>
+          <td>${esc(r.class_name || "")}</td>
+        </tr>
+
+        <tr>
+          <th>Elemen Teras Karakter</th>
+          <td>${(r.core_elements || []).map(esc).join(", ")}</td>
+        </tr>
+
+        <tr>
+          <th>Catatan Aktiviti</th>
+          <td class="notes-cell">
+            <div class="notes-content">${esc(r.activity_notes || "")}</div>
+          </td>
+        </tr>
+
+        <tr>
+          <th>Gambar Aktiviti</th>
+          <td>
+            ${
+              urls.length
+                ? `<div class="detail-photos">
+                    ${urls.slice(0, 4).map((u, i) => `
+                      <img src="${u}" alt="Gambar aktiviti ${i + 1}">
+                    `).join("")}
+                  </div>`
+                : "Tiada gambar dilampirkan."
+            }
+          </td>
+        </tr>
+
+        <tr>
+          <th>Disediakan oleh</th>
+          <td>${esc(r.prepared_by || r.teacher_name || "")}</td>
+        </tr>
+      </table>
+
+      <p class="report-footer">
+        UNIT BIMBINGAN DAN KAUNSELING<br>
+        SMK TUN TELANAI
+      </p>
+
+    </div>
+  `;
+
+  $("reportModal").hidden = false;
+}
