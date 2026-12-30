@@ -590,3 +590,6 @@ async function openReport(r) {
 
   $("reportModal").hidden = false;
 }
+    initTeacher();
+  initCoordinator();
+})();
