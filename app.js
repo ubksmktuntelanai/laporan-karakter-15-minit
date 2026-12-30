@@ -191,8 +191,6 @@
         }
 
         // SATU NAMA UNTUK KEDUA-DUA MEDAN DATABASE
-      const namaGuru = $("preparedBy").value.trim();
-
 const payload = {
   id,
   report_date: $("reportDate").value,
