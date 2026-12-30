@@ -359,21 +359,28 @@ $("printBtn").addEventListener("click", () => {
           overflow-wrap: anywhere;
         }
 
-        .detail-photos {
-          display: grid;
-          grid-template-columns: repeat(2, 35mm);
-          grid-template-rows: repeat(2, 25mm);
-          gap: 4mm;
-          justify-content: start;
-          align-content: start;
-        }
+        
+.detail-photos {
+  display: grid !important;
+  grid-template-columns: 35mm 35mm !important;
+  grid-auto-flow: row !important;
+  gap: 4mm;
+  width: 74mm;
+  justify-content: start;
+  align-content: start;
+  margin: 5px 0;
+}
 
-        .detail-photos img {
-          width: 35mm;
-          height: 25mm;
-          object-fit: contain;
-          border: 1px solid #ccc;
-        }
+.detail-photos img {
+  display: block;
+  width: 35mm !important;
+  height: 25mm !important;
+  max-width: 35mm !important;
+  max-height: 25mm !important;
+  object-fit: contain;
+  border: 1px solid #ccc;
+}
+
 
         .report-footer {
           text-align: center;
