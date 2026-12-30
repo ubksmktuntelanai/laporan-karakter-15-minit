@@ -598,7 +598,11 @@ async function openReport(r) {
 
         <tr>
           <th>Elemen Teras Karakter</th>
-          <td>${(r.core_elements || []).map(esc).join(", ")}</td>
+         <td>
+  ${ELEMENTS.map(e =>
+    `${(r.core_elements || []).includes(e) ? "✔️" : "□"} ${esc(e)}`
+  ).join("<br>")}
+</td>
         </tr>
 
         <tr>
@@ -629,10 +633,6 @@ async function openReport(r) {
         </tr>
       </table>
 
-      <p class="report-footer">
-        UNIT BIMBINGAN DAN KAUNSELING<br>
-        SMK TUN TELANAI
-      </p>
 
     </div>
   `;
